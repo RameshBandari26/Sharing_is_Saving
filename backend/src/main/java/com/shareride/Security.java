@@ -74,9 +74,12 @@ class SecurityConfig {
     http.csrf(c -> c.disable()).cors(Customizer.withDefaults())
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(
-            a -> a.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll().requestMatchers("/api/auth/**").permitAll()
+            a -> a.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers("/error").permitAll()
+                .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/journeys/mine").authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/journeys", "/api/journeys/*", "/api/routes").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/journeys", "/api/journeys/*", "/api/routes",
+                    "/api/locations/**").permitAll()
                 .anyRequest().authenticated())
         .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         .addFilterBefore(f, UsernamePasswordAuthenticationFilter.class);
