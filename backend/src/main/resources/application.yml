@@ -8,8 +8,8 @@ spring:
 server:
   port: ${PORT:9191}
   error:
-    include-message: never
-    include-binding-errors: never
+    include-message: always
+    include-binding-errors: always
 app:
   cors-origin: ${CORS_ORIGIN:https://sharing-is-saving.vercel.app/}
   jwt:
